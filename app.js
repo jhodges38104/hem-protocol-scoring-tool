@@ -1,7 +1,16 @@
 // HEM Protocol Complexity & Workload Tool
 // Implements the arithmetic in "Non-Malignant Hematology Protocol Complexity &
-// Workload Rubric, Draft v0.2" (Parts A and B). Everything runs client-side;
+// Workload Rubric, Draft v0.3" (Parts A and B). Everything runs client-side;
 // nothing is transmitted anywhere.
+//
+// v0.3 change (see docs/rubric.md "v0.3 change note"): the five items that
+// shipped with no anchor text (central/core lab, PRO/ePRO administration,
+// expected AE/SAE volume, monitoring visit frequency, community advisory
+// board) now carry one. Text only — no item id, maximum, cap, tier cutoff or
+// formula moved, so the same item scores give the same total, tier and WU
+// under v0.3 as under v0.2, and SCHEMA_VERSION stays 2. The label still moves
+// because the anchors change what a scorer is asked, and pooled reliability
+// rows must not mix the two.
 //
 // v0.2 change (see docs/rubric.md "v0.2 change note"): added Domain 8 (Data
 // Volume, Abstraction & Registry Burden) and a Part B data-volume factor.
@@ -11,8 +20,8 @@
 // their weights are otherwise untouched — a protocol scoring zero on every
 // Domain 8 item scores and tiers identically under v0.2 as it did under v0.1.
 
-const RUBRIC_VERSION = 'Draft v0.2';
-const TOOL_VERSION = '2.0.0';
+const RUBRIC_VERSION = 'Draft v0.3';
+const TOOL_VERSION = '2.1.0';
 const LS_KEY = 'hemProtocolScoringTool.v1';
 // Bumped 1 → 2 because v0.2 added five Domain 8 item ids that a schema-1
 // state won't contain. Both paths that can load an older state —
@@ -71,17 +80,17 @@ const DOMAINS = [
       { id: 'ecrf_volume', label: 'eCRF volume', max: 4, note: 'fields per participant-visit' },
       { id: 'data_systems', label: 'Number of distinct data systems', max: 4, note: 'sponsor EDC + REDCap + registry + imaging portal each count' },
       { id: 'biospecimen', label: 'Biospecimen processing/shipping', max: 3, note: '0 = none; 3 = time-critical processing with international shipment' },
-      { id: 'central_lab', label: 'Central/core lab or imaging read', max: 2, note: '' },
-      { id: 'epro', label: 'PRO/ePRO administration', max: 2, note: '' },
+      { id: 'central_lab', label: 'Central/core lab or imaging read', max: 2, note: '0 = local only; 1 = one central vendor, standard kits; 2 = two or more vendors, or site qualification or recurring queries' },
+      { id: 'epro', label: 'PRO/ePRO administration', max: 2, note: '0 = none; 1 = one or two instruments at visits; 2 = three or more, or at-home collection with setup and reminders' },
       { id: 'linked_data', label: 'Linked or derived data (geospatial, EHR extract, genomic)', max: 3, note: 'includes SDOH/neighborhood-level linkage' },
     ],
   },
   {
     id: 'd6', title: 'Domain 6 — Safety Reporting & Monitoring',
     items: [
-      { id: 'ae_sae_volume', label: 'Expected AE/SAE volume', max: 4, note: '' },
+      { id: 'ae_sae_volume', label: 'Expected AE/SAE volume', max: 4, note: '0 = none collected; 1 = procedure-related only; 2 = solicited each visit, few SAEs; 3 = graded, frequent, SAEs in a quarter or more per year; 4 = several per participant per month, SAEs in most' },
       { id: 'expedited_reporting', label: 'Expedited reporting obligations', max: 3, note: 'multi-recipient (FDA, sponsor, sIRB, DSMB) = max' },
-      { id: 'monitoring_freq', label: 'Monitoring visit frequency', max: 3, note: '' },
+      { id: 'monitoring_freq', label: 'Monitoring visit frequency', max: 3, note: '0 = none; 1 = yearly or less, or remote only; 2 = two or three a year; 3 = four or more a year, or 100% source verification' },
       { id: 'ltfu_horizon', label: 'Long-term follow-up horizon', max: 2, note: '0 = ≤2 yr; 2 = ≥5 yr (gene therapy LTFU obligations)' },
     ],
   },
@@ -90,7 +99,7 @@ const DOMAINS = [
     items: [
       { id: 'interview_burden', label: 'Interview/focus group data collection', max: 4, note: 'count × duration; includes scheduling burden' },
       { id: 'transcription_load', label: 'Transcription, coding & analysis load', max: 4, note: 'multi-coder with reliability requirements = max' },
-      { id: 'community_board', label: 'Community advisory board or partner site coordination', max: 2, note: '' },
+      { id: 'community_board', label: 'Community advisory board or partner site coordination', max: 2, note: '0 = none; 1 = existing board or one partner, up to quarterly; 2 = study-run board or two or more partners, with agreements or payments' },
       { id: 'dissemination', label: 'Dissemination obligations beyond manuscript', max: 2, note: 'community reports, policy briefs, stakeholder convenings' },
     ],
   },

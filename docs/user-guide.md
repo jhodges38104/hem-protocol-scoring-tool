@@ -4,7 +4,7 @@ This is the longer reference: how to score consistently, how to run the two-scor
 
 **Who this is for:** anyone scoring a protocol, and anyone who needs to explain, defend, or act on a score afterward — CTM leadership, PIs, finance, or a scorer preparing for a reconciliation meeting.
 
-> **Status: unvalidated draft (v0.2).** Everything below describes how to apply the rubric as written and how to read its output honestly. It is not a claim that the weights are correct — that's what the [validation plan](rubric.md#6-validation-plan) is for. Nothing in this guide should be read as staffing or budget advice.
+> **Status: unvalidated draft (v0.3).** Everything below describes how to apply the rubric as written and how to read its output honestly. It is not a claim that the weights are correct — that's what the [validation plan](rubric.md#6-validation-plan) is for. Nothing in this guide should be read as staffing or budget advice.
 
 ## Contents
 
@@ -42,6 +42,8 @@ Each item gives you three anchors — a description at 0, roughly at the midpoin
 1. Read the 0 and max anchors first. Decide whether the protocol is closer to one end or genuinely in between.
 2. If it's not at an anchor, place it at the integer that best reflects where between the two descriptions the protocol actually sits. There's no formula for this — it's a judgment call, which is exactly why two scorers do it independently.
 3. If you're stuck between two adjacent integers, pick one and write a one-line reason in the Notes field. That's not busywork: those notes are what the [inter-rater reliability step](rubric.md#6-validation-plan) uses to figure out which items need sharper anchors. An item where scorers keep landing on different integers for the same reason is a signal about the *item*, not about the scorers.
+
+**Five items work differently (v0.3).** Central/core lab or imaging read, PRO/ePRO administration, Expected AE/SAE volume, Monitoring visit frequency, and Community advisory board or partner site coordination had no anchor text before v0.3. Each now states an anchor at every score, so there is nothing to interpolate: pick the description that fits. Each also has a boundary note in [rubric.md](rubric.md#anchors-added-in-v03) saying which neighbouring item scores the adjacent work — read those once before your first score, because counting the same work under two items is the commonest way two careful scorers disagree. The arithmetic didn't change, so a v0.2 score still totals and tiers the same; but those five items were scored without anchors, so revisit them at the next re-score, and don't pool v0.2 and v0.3 rows in a reliability analysis.
 
 **Worked example — illustrative only, not a scoring key.** Suppose a protocol is investigator-initiated, single-site, IRB-only oversight, using a local IRB. Under Domain 1:
 

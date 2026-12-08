@@ -1,6 +1,6 @@
 # WU and FTE — what they mean, and how to validate them
 
-> **Status: unvalidated draft (v0.2).** Everything below describes what these two
+> **Status: unvalidated draft (v0.3).** Everything below describes what these two
 > numbers currently are and how your team would earn the right to act on them. It is
 > not a claim that either is calibrated. Until [step 3](#step-3--criterion-validity-and-the-capacity-constant-c)
 > has run at your site, WU is a relative index and the FTE line is not a staffing figure.
@@ -151,7 +151,8 @@ publishable methods paper.
 - **How many:** 20–25 protocols spanning all five tiers.
 - **How:** the [two-scorer workflow](user-guide.md#the-two-scorer-workflow) — each scorer
   exports a **Reliability CSV row**, and the rows are pooled. Check `rubric_version`
-  before pooling; a v0.1 row and a v0.2 row are not the same instrument.
+  before pooling; a v0.1 row, a v0.2 row and a v0.3 row are not the same instrument
+  (v0.3 changed no weights, but it gave five items the anchors scorers are compared on).
 - **The statistic:** weighted κ per item (agreement beyond chance, on an ordinal scale);
   ICC on the total score (how much of the variation is real protocol difference rather
   than scorer difference).
