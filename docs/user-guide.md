@@ -23,6 +23,10 @@ This is the longer reference: how to score consistently, how to run the two-scor
 
 **When to score.** At feasibility review, before the study is institutionally committed to — the score is meant to be an input to that go/no-go, not a justification written after the fact. Then annually, and again on any amendment that touches Domains 3 (visits/procedures), 4 (IP/intervention), 5 (data/specimens), 6 (safety reporting), or 8 (data volume/registry burden — v0.2). An amendment that only changes, say, the community advisory board arrangement (Domain 7) doesn't require a re-score under the rubric as written, though nothing stops you from doing one.
 
+**Who does not score.** CRAs keeping the time log for the validation study do not score Part A, and should not look up a protocol's tier or WU while they are logging. Their part, and the monthly WU routine for CTM staff, are in [wu-fte-guide.md](wu-fte-guide.md#who-does-what).
+
+**Which document to score from.** The current approved protocol, in its clean copy: not the tracked-changes version and not the summary of changes. Write the document's version and date in Notes. Two scorers must work from the same file, or their disagreement is about the documents and not the protocol. If a study has no protocol document, write in Notes exactly what you scored from.
+
 **Who's in the room for reconciliation.** The rubric's content-validity step ([Section 6](rubric.md#6-validation-plan)) names CRC, regulatory coordinator, data manager, nurse, PI, and finance as the perspectives that matter. You don't need all of them for routine reconciliation, but if a score is going to justify a staffing conversation, it's worth having more than one role's eyes on it before it's final.
 
 ### Scores made before 18 August 2026
@@ -51,11 +55,15 @@ Each item gives you three anchors — a description at 0, roughly at the midpoin
 
 That's one domain, two items at their anchors and one interpolated, to show the method — not a template to reproduce across all 37 items. The rubric deliberately left the other anchors open for judgment; manufacturing a worked answer for each one here would just be inventing the calibration the validation plan hasn't done yet.
 
+**Two pairs of items that are easy to confuse.** The rubric says how to tell each pair apart, and scoring the same work under both is the mistake to avoid. Domain 5's *PRO/ePRO administration* scores giving the instrument to the participant; Domain 8's *Diary/PRO review frequency* scores reviewing entries as they come in. Domain 6's *Long-term follow-up horizon* scores how long safety follow-up lasts; Domain 8's *Open-ended/lifetime data-collection horizon* scores how long data collection lasts. Where the rubric draws no such line, score each item on its own description and put anything you were unsure of in Notes.
+
 **Domain 5's cap.** Score all six items normally. The tool automatically caps the domain's contribution to the 116-point total at 16, even though the items themselves sum to a possible 18. You'll see both numbers if your raw sum exceeds the cap — that's expected ([why, in rubric.md](rubric.md#domain-5--data--specimen-management-016)).
 
 **Domain 8 (v0.2).** Data-entry-heavy, visit-light protocols (registries, natural-history cohorts) often score near zero on Domains 3, 4, and 6 — Domain 8 is where their actual burden shows up. Score all five items normally; there's no cap here, the itemized sum of 16 *is* the domain's contribution. Two of the five items (chart/EHR abstraction, diary/PRO frequency) also drive Part B's data volume factor automatically — see [how to score Part B](#how-to-score-part-b).
 
 ## How to score Part B
+
+The step-by-step monthly routine, with counts taken from OnCore as of the last day of the month, is in [wu-fte-guide.md](wu-fte-guide.md#producing-the-monthly-wu-number). This section defines the terms it uses.
 
 Part B asks how many participants are currently in each of five statuses. These aren't perfectly self-defining, so apply them consistently within your team:
 
@@ -79,8 +87,8 @@ Pick the one condition from the dropdown that best describes the *current month*
 
 The tool doesn't merge two scorers' entries automatically — reconciliation is a human step, by design (Part C wants both raw scores logged, not just a blended result). A practical flow:
 
-1. Each scorer opens a fresh copy of the tool (their own browser/session) and scores Part A independently, filling in their own name under Scorer.
-2. Each scorer clicks **Reliability CSV row** and saves the file. (This produces one wide-format row: every item score, domain subtotals, total, tier, and Part B figures — see [Build notes in rubric.md](rubric.md#build-notes) for why this shape.)
+1. Each scorer opens a fresh copy of the tool (their own browser/session) and scores Part A independently, filling in their own name under Scorer. The Scorer role list has no CRA entry; a CRA chooses Clinical Research Coordinator.
+2. Each scorer clicks **Reliability CSV row** and saves the file. The tool names the file from the protocol ID and score date only, so two scorers working on the same day produce the same file name: keep each scorer's exports in a separate folder. (This produces one wide-format row: every item score, domain subtotals, total, tier, and Part B figures — see [Build notes in rubric.md](rubric.md#build-notes) for why this shape.)
 3. Combine both CSVs (append the second scorer's data row under the first's, keeping one header row) — a spreadsheet is enough for two scorers; if you're doing this across many protocols for a formal reliability study, that combined file is the input to the weighted-κ/ICC analysis in [Section 6](rubric.md#6-validation-plan). **Check `rubric_version` before you pool.** Every row carries it (alongside `tool_version`), and a `Draft v0.1` row and a `Draft v0.2` row aren't scored on the same instrument — one has five fewer items and a 100-point ceiling instead of 116. Filter to one version, or segment by it; mixing them silently averages two different scales.
 4. Compare item by item. Where scores match, done. Where they diverge, the two scorers discuss and agree on a final value — or agree they genuinely can't, which is itself worth recording.
 5. One scorer enters the reconciled values into a final copy of the tool, sets Score type appropriately, and that copy's **Print/Save as PDF** and **Export JSON** become the record of the reconciled score. Use Notes to record that it's reconciled and by whom.
@@ -118,6 +126,8 @@ If C is blank, that's correct unless your site has already run its own time stud
 
 **I imported a JSON file and got a warning about "schema 1."** That file was exported before v0.2 added Domain 8, so it has no scores for those five items — the import banner tells you this rather than silently showing an incomplete total as if it were current. Score Domain 8 for that protocol, then re-export.
 
+**The protocol is already scored and I only need this month's WU.** Import its JSON, retype the five counts and the phase condition, and export. Leave Part A alone. The full routine is in [wu-fte-guide.md](wu-fte-guide.md#the-monthly-routine).
+
 **Where does my data go?** Nowhere but your browser. See [Data handling](#data-handling).
 
 **A second scorer's numbers don't match mine and we can't agree.** Record both, and the disagreement itself, in Notes. Don't average them to make the discomfort go away — an unresolved disagreement on a specific item is exactly the signal the [inter-rater reliability step](rubric.md#6-validation-plan) is designed to catch.
@@ -137,6 +147,9 @@ The tool is a static page with no backend — there is nowhere for your entries 
 | ePRO | electronic Patient-Reported Outcome |
 | LTFU | Long-Term Follow-Up |
 | HSCT | Hematopoietic Stem Cell Transplant |
+| CRA | Clinical Research Associate |
+| CTMS | Clinical Trial Management System |
+| OnCore | the CTMS that Part B participant counts are taken from |
 | WU | Workload Unit(s) — this rubric's internal workload index, defined in [Part B](rubric.md#3-part-b--monthly-workload-index) |
 | FTE | Full-Time Equivalent |
 | C (capacity constant) | site-specific WU-per-FTE-per-month figure, derived locally, never imported ([Section 4](rubric.md#4-converting-wu-to-fte)) |

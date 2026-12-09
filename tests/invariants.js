@@ -850,6 +850,60 @@ check('a plausible C leaves the live FTE readout unwarned',
   !stubEl('fteReadout').innerHTML.includes('before a single participant is enrolled'));
 
 // ─────────────────────────────────────────────────────────────────────────
+// 14a. The staff guide's worked figures are still what the tool computes
+//
+// docs/wu-fte-guide.md's "Common mistakes" table quotes Monthly WU figures so a
+// CRA or CTM staff member can see what each mistake costs. They are literals in
+// a Markdown file, and unlike the cards nothing else reads them back. A rate or
+// a Static WU edited in app.js would leave the guide teaching the wrong sums.
+// ─────────────────────────────────────────────────────────────────────────
+section('Staff guide worked figures');
+
+const guide = readText('docs/wu-fte-guide.md');
+const wu1 = (c) => (Math.round(c.monthlyWU * 10) / 10).toFixed(1);
+// The top of Tier 3, from TIERS itself, so the boundary example moves with a cutoff.
+const t3Top = APP.TIERS.find((t) => t.n === 3).max;
+const d123 = maxAll((d) => ['d1', 'd2', 'd3'].includes(d.id));
+const at58 = Object.assign({}, d123, { ip_handling: 4, blinding_rand: 3, pharmacy_interface: 3 });
+const at59 = Object.assign({}, at58, { dose_mod: 1 });
+
+const gLtfu = score(d123, { ltfu: 50 });
+const gTriple = score(d123, { active: 50, follow_up: 50, ltfu: 50 });
+const gStartup = score(d123, { ltfu: 50 }, { phase: 'startup' });
+const gBelow = score(at58, { active: 10 });
+const gAbove = score(at59, { active: 10 });
+
+eq('guide example protocol is Tier 3', gLtfu.tier.n, 3);
+eq('guide example has a data volume factor of 1', gLtfu.dataVolumeFactor, 1);
+eq('guide boundary example sits on the top of Tier 3', gBelow.total, t3Top);
+eq('one more point is Tier 4', gAbove.tier.n, 4);
+check('guide quotes the 50-in-LTFU figure', guide.includes(`is ${wu1(gLtfu)} WU`), wu1(gLtfu));
+check('guide quotes the three-row figure', guide.includes(`is ${wu1(gTriple)} WU`), wu1(gTriple));
+eq('three rows of 50 read as a headcount of 150', gTriple.participantTotal, 150);
+check('guide quotes the startup-left-on figure',
+  guide.includes(`turns ${wu1(gLtfu)} WU into ${wu1(gStartup)}`), wu1(gStartup));
+check('guide quotes the tier-boundary Static WU step',
+  guide.includes(`Static WU goes from ${gBelow.staticWU} to ${gAbove.staticWU}`),
+  `${gBelow.staticWU} to ${gAbove.staticWU}`);
+const activeRow = (c) => c.rows.find((r) => r.row.id === 'active').perUnit.toFixed(1);
+check('guide quotes the tier-boundary on-treatment rates',
+  guide.includes(`on-treatment rate from ${activeRow(gBelow)} to ${activeRow(gAbove)}`),
+  `${activeRow(gBelow)} to ${activeRow(gAbove)}`);
+check('guide quotes the tier-boundary WU figures',
+  guide.includes(`goes from ${wu1(gBelow)} to ${wu1(gAbove)} WU`), `${wu1(gBelow)} to ${wu1(gAbove)}`);
+check('guide quotes the boundary totals',
+  guide.includes(`From ${t3Top} to ${t3Top + 1} points`), `${t3Top} to ${t3Top + 1}`);
+check('guide reporting example matches the LTFU figure',
+  guide.includes(`Tier 3, ${wu1(gLtfu)} WU for December 2026 (50`), wu1(gLtfu));
+// The export file-name pattern the routine tells staff to extend.
+check('guide names the export file pattern the tool uses',
+  guide.includes('hem-complexity_<Protocol ID>_<score date>') && readText('app.js').includes('`hem-complexity_${id}_${date}.${ext}`'));
+// The time log template's columns are the ones the guide tells CRAs to fill.
+const logCols = readText('docs/time-log-template.csv').trim().split(',');
+for (const c of logCols) check(`guide documents the time log column "${c}"`, guide.includes('| `' + c + '` |'));
+eq('time log template has six columns', logCols.length, 6);
+
+// ─────────────────────────────────────────────────────────────────────────
 // 15. The reliability CSV can't hand a spreadsheet a formula
 //
 // The whole point of this export is that rows from several scorers get pooled
