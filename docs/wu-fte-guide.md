@@ -1,22 +1,261 @@
-# WU and FTE — what they mean, and how to validate them
+# WU and FTE — producing the numbers, what they mean, and how to validate them
 
 > **Status: unvalidated draft (v0.2).** Everything below describes what these two
 > numbers currently are and how your team would earn the right to act on them. It is
 > not a claim that either is calibrated. Until [step 3](#step-3--criterion-validity-and-the-capacity-constant-c)
 > has run at your site, WU is a relative index and the FTE line is not a staffing figure.
 
-This is the companion to [user-guide.md](user-guide.md), aimed at the question that comes
-up first in a study-team meeting: *what is this number, and why should I believe it?* The
-short answer is that you should believe the first one relatively, the second one not yet,
-and this page explains both halves of that and what it takes to change the second one.
+This is the working guide for the people who produce and check the workload numbers:
+CRAs, who record the time each protocol actually takes, and CTM staff, who produce each
+protocol's Monthly WU from OnCore counts. It is the companion to
+[user-guide.md](user-guide.md), which covers scoring Part A.
+
+The first half is what to do. The second half answers the question that comes up first in
+a study-team meeting: *what is this number, and why should I believe it?* The short answer
+is that you should believe WU relatively and the FTE line not yet. The time CRAs record is
+what changes the second answer.
 
 ## Contents
 
+- [Who does what](#who-does-what)
+- [Recording your time](#recording-your-time)
+- [Producing the monthly WU number](#producing-the-monthly-wu-number)
+- [Common mistakes](#common-mistakes)
 - [Monthly WU, in plain terms](#monthly-wu-in-plain-terms)
 - [The FTE figure, in plain terms](#the-fte-figure-in-plain-terms)
 - [Sanity checks you can run today](#sanity-checks-you-can-run-today)
 - [The validation plan, as work you can schedule](#the-validation-plan-as-work-you-can-schedule)
 - [What changes when each step lands](#what-changes-when-each-step-lands)
+
+## Who does what
+
+Three jobs feed these numbers. They are kept apart on purpose.
+
+| Job | Who | When |
+|---|---|---|
+| Score the protocol's complexity (Part A) | Two scorers, independently, then reconciled ([user guide](user-guide.md#the-two-scorer-workflow)) | At feasibility review, once a year, and after an amendment touching Domains 3, 4, 5, 6 or 8 |
+| Record the time the protocol takes | CRAs | Every working day of the logging period |
+| Produce the protocol's Monthly WU (Part B) | CTM staff | Once a month, after the month has ended |
+
+CRAs do not score Part A and do not need the tool open to do their part. The WU number is
+a prediction. The time log is the measurement it gets checked against
+([step 3](#step-3--criterion-validity-and-the-capacity-constant-c)). A prediction can only
+be checked by a measurement that was made without looking at it, which is why the log
+comes first and the WU for a month is produced after that month is over.
+
+## Recording your time
+
+*For CRAs.*
+
+Nobody yet knows how many hours a Workload Unit is worth. Your log is how the team finds
+out. There is no right answer to hit, and a protocol that takes more or less time than its
+WU suggests is exactly what the log is there to show. It checks the instrument, not the
+person keeping it.
+
+**What to record.** One line per protocol per day, in the
+[time log template](time-log-template.csv):
+
+| Column | What goes in it |
+|---|---|
+| `date` | The day the work was done, as YYYY-MM-DD |
+| `staff_id` | Your name, or the code your lead gives you |
+| `role` | Your role, for example CRA |
+| `protocol_id` | The protocol's short name, spelled exactly as it is in OnCore |
+| `minutes` | Time spent on that protocol that day, to the nearest 15 minutes |
+| `comment` | Optional. Anything that made the day unusual for that protocol |
+
+A day might look like this:
+
+| date | staff_id | role | protocol_id | minutes | comment |
+|---|---|---|---|---|---|
+| 2027-01-19 | CRA-03 | CRA | PROTOCOL-A | 195 | monitoring visit prep |
+| 2027-01-19 | CRA-03 | CRA | PROTOCOL-B | 60 | |
+| 2027-01-19 | CRA-03 | CRA | NOT-PROTOCOL | 225 | staff meeting, training |
+
+**The rules that keep the log usable.**
+
+1. **Fill it in the same day.** A log rebuilt from memory on Friday is an estimate, and
+   estimates drift toward what people expect the answer to be.
+2. **Count everything you do because that protocol exists.** Screening and consent,
+   visits, scheduling, data entry and queries, chart abstraction, specimens, regulatory
+   submissions, sponsor and monitor contact, monitoring visit preparation, and training
+   that is specific to the protocol.
+3. **Add up the short tasks.** Five-minute jobs for one protocol are added together across
+   the day and then rounded to the nearest 15 minutes.
+4. **Split shared work by your best judgment.** If one hour served two protocols, give
+   each its share.
+5. **Put the rest on a `NOT-PROTOCOL` line.** General meetings, general training, and
+   email that belongs to no one protocol. Leave goes on a `LEAVE` line. The lines for a
+   day should add up to the hours you worked, so nothing is silently missing.
+6. **Do not look up the protocol's WU or tier first, and do not adjust your time to fit
+   it.** Agreement that was arranged tells the team nothing.
+7. **No participant names, MRNs or dates of birth, anywhere, including comments.**
+8. **Log every day of the logging period**, quiet days included. A protocol that took no
+   time on a day simply has no line that day.
+
+**How long.** Logging starts on 15 January 2027. WU is a whole-month figure, so the hours
+are compared with it one calendar month at a time: the days to the end of January are for
+getting used to the log, and February and March are the two months that count. Log the
+January days just as carefully. Logging ends on 31 March 2027.
+
+**When the month ends,** hand in the log as it stands. Do not tidy it.
+
+## Producing the monthly WU number
+
+*For CTM staff.*
+
+### What you need before you start
+
+1. **The protocol's Part A score, as a JSON file exported from the tool.** WU cannot be
+   produced without it, because the tier sets every rate. If the protocol has only been
+   scored by one person so far, the WU can still be produced, but say so in Notes and
+   wherever the number is reported.
+2. **Participant counts from OnCore, by status, as of the last day of the month.** OnCore
+   is the source for participant counts, visits and study activities. The tool has no
+   connection to it, so the counts are typed in. The first month is December 2026, with
+   counts as of 31 December. Pull them on the last day
+   or as soon after it as you can. If you pull later, use the status dates in OnCore to
+   count who was in each status on the last day, not who is in it today.
+3. **What happened on the protocol that month**: startup, a substantive amendment, an
+   audit, inspection or monitoring visit, or closeout. This picks the phase condition.
+   The study activities recorded in OnCore are the place to check.
+
+Before you go further, check two things. Has there been an amendment touching Domains 3,
+4, 5, 6 or 8 since the Part A score date? Is the score more than a year old? If either is
+true, Part A is due a re-score by two scorers first. That is not part of the monthly pass.
+
+### The monthly routine
+
+1. **Open the [tool](../index.html).** The line under the title names the rubric version
+   it implements. Note it.
+2. **Click Import JSON** and choose the protocol's most recent export. If the form already
+   holds an entry, the button asks for a second click to confirm, because importing
+   replaces everything on the form. If a message says the file "predates Domain 8", stop:
+   that score is incomplete and needs
+   [Domain 8 scored](user-guide.md#scores-made-before-18-august-2026) before its WU means
+   anything.
+3. **Leave the top section and Part A alone.** Protocol ID, PI, scorer, score date and
+   every item score belong to the Part A record. The score date is what tells the next
+   person when the annual re-score is due.
+4. **Retype all five counts** under *Participants by status (this month)*. The import
+   brought last month's numbers with it, so overwrite every row, including the rows that
+   are now 0.
+5. **Choose the condition** under *Phase this month*. The import brought last month's
+   condition too. Set it back to Steady state unless one of the others applies to the
+   month you are entering.
+6. **Leave Capacity constant C blank.**
+7. **Add one line to Notes**: the month, the as-of date, where the counts came from, and
+   who entered them. For example: `WU for 2026-12. Counts from OnCore as of 2026-12-31,
+   entered by J. Smith.` Add any judgment call you made.
+8. **Check the Part B table** before you export:
+   - *Current tier* matches the tier on the protocol's Part A record.
+   - *Participants counted across all five statuses* equals the number of people you
+     counted from OnCore, each of them once.
+   - No warning appears under the table.
+   - The *Phase multiplier* row names the condition you meant.
+9. **Export.** *Print / Save as PDF* is the record for the month. *Export JSON* is the
+   file you will import next month. *Reliability CSV row* gives one spreadsheet row for
+   the [portfolio list](#a-portfolio-list).
+10. **Rename the files to include the month.** The tool names every export
+    `hem-complexity_<Protocol ID>_<score date>`, and the score date does not change from
+    month to month, so December's file would otherwise replace November's. Adding the
+    month to the end, as in `hem-complexity_HEM-2026-014_2026-09-02_WU-2026-12.json`, is
+    enough.
+
+The tool remembers only the last form it held, in that one browser. It is a safety net,
+not a filing system. Export before you click *New / Clear form* or import the next
+protocol.
+
+### From OnCore statuses to the five rows
+
+Each participant goes in exactly one row: the one that fits their status on the as-of
+date. Count people, not visits. The five rows are defined in the
+[user guide](user-guide.md#how-to-score-part-b).
+
+OnCore's statuses do not line up one-to-one with the five rows, so some of the sorting has
+to be done from the protocol itself. **The crosswalk below is a draft for HEM CTM to
+confirm, not a settled rule.** Until it is confirmed, follow it and write any case it does
+not cover in Notes, so every protocol is at least sorted the same way.
+
+| OnCore status on the as-of date | Part B row |
+|---|---|
+| Consented or Eligible, not yet On Study | In screening / consent |
+| On Study, treatment not yet started | In screening / consent |
+| On Treatment | Active intervention / on-treatment |
+| On Study with no treatment to start (registries, natural-history and other studies without an intervention) | Active follow-up if the protocol has study contact more than once a year, Long-term follow-up if once a year or less |
+| Off Treatment or On Follow-Up | Active follow-up while the participant is still on the protocol's visit schedule, Long-term follow-up once contact is annual or less |
+| Off Study or Expired, with data queries or cleaning still open | Closed to accrual, data cleaning/closeout |
+| Off Study or Expired, record final | No row |
+| Not Eligible or Withdrawn | No row |
+
+OnCore has one follow-up status where Part B has two rows, and the Long-term follow-up
+rate is a fraction of the Active follow-up rate
+([table](rubric.md#per-participant-wu-per-month-by-status-and-tier)). On a study with
+hundreds of people in follow-up, that split decides most of the WU, so it is worth making
+from the visits OnCore shows for each participant, read against the protocol's schedule of
+assessments, and not by guess.
+
+### Picking the phase condition
+
+One condition, for the month you are entering. The five conditions and their multipliers
+are in [rubric.md](rubric.md#phase-multipliers--apply-to-the-protocol-total).
+
+- **Startup** runs from three months before activation to the first enrollment.
+- **Substantive amendment** covers the month of the amendment and the month after it.
+- **Audit/inspection or monitoring visit** covers a month in which one took place.
+- **Closeout quarter** covers the closeout quarter.
+- **Steady state** is every other month.
+
+If two apply in the same month, choose the one that drove more of that month's work and
+say so in Notes. Do not multiply two together or average them. The rubric has no rule for
+that ([why](user-guide.md#phase-condition)).
+
+### A portfolio list
+
+The tool works on one protocol at a time and has no roll-up. To see the whole portfolio
+for a month:
+
+1. After each protocol's monthly pass, click *Reliability CSV row*.
+2. Paste the data rows into one spreadsheet under a single header row.
+3. Add a column of your own for the month. The row carries the score date and the export
+   time, but not the month the counts describe.
+
+The columns that matter for a monthly list are `protocol_id`, `tier_number`, the five
+`participants_` columns, `phase_id`, `static_wu`, `participant_wu_subtotal`, `monthly_wu`
+and `rubric_version`. Check that every row shows the same `rubric_version` before you add
+anything up.
+
+The sum of `monthly_wu` is the portfolio's WU for the month. It is one pooled figure. The
+tool does not split a protocol's WU by role, and the rubric says an FTE conversion needs
+that split ([Section 4](rubric.md#4-converting-wu-to-fte)). So report the sum as WU and do
+not divide it by anything.
+
+### Reporting the number
+
+Give the number with what it rests on: *Protocol X, Tier 3, 23.0 WU for December 2026 (50
+participants as of 31 December, steady state), Draft v0.2, unvalidated.* Use the rubric
+version the tool shows. Say if the Part A score behind it has not been reconciled by two
+scorers. Do not report hours or FTE.
+
+## Common mistakes
+
+The figures in this table were produced in the tool, for a Tier 3 protocol in a
+steady-state month with a data volume factor of ×1.00.
+
+| Mistake | What it does | How to catch it |
+|---|---|---|
+| Total enrollment typed into every status row | 50 people in long-term follow-up is 23.0 WU. The same 50 typed into on-treatment, follow-up and long-term follow-up is 273.0 WU. | The headcount line reads 150, not 50. The tool also warns when the same count sits in three or more rows. |
+| Counting everyone ever enrolled | People who are off study with a final record generate no monthly work, but they are still on the accrual total. | Count by status on the as-of date, not from the accrual figure. |
+| Last month's phase condition left selected | A startup multiplier left on in a steady month turns 23.0 WU into 36.8. | Read the *Phase multiplier* row every month. |
+| Two phase conditions combined by hand | Produces a number the rubric does not define, which cannot be compared with any other month. | One condition, with the reason in Notes. |
+| A placeholder typed into C | The FTE line becomes meaningless. With C = 1 it just repeats the WU figure and calls it FTE. | Leave C blank. The tool warns when C is below the protocol's own Static WU. |
+| A Part A item changed during the monthly pass | One point can move the tier. From 58 to 59 points, Static WU goes from 8 to 14 and the on-treatment rate from 3.5 to 6.0, so a protocol with 10 people on treatment goes from 43.0 to 74.0 WU. | Part A changes only through a re-score by two scorers. Check the tier badge against the Part A record. |
+| A Part A file from before Domain 8 | Five items sit at 0, so the tier and the WU can both be too low. | The import message says so. Stop and get Domain 8 scored. |
+| Trusting autosave as the record | The browser keeps one entry. Loading the next protocol replaces it. | Export JSON and PDF every time. |
+| Two exports with the same file name | One month overwrites another, or one scorer's file overwrites the other's. | Put the month in the file name. Two scorers keep their exports in separate folders. |
+| Reporting WU as hours, or as FTE | Claims something nobody has measured yet. | Report WU, tier and headcount. Hours come from the CRA time log, later. |
+| Looking at WU before logging time | The log stops being an independent measurement. | Log first. The month's WU is produced after the month ends. |
+| Participant names or MRNs in Notes or a log comment | Every export and log then carries identifiable information. | Counts and protocol names only. |
 
 ## Monthly WU, in plain terms
 
@@ -134,6 +373,10 @@ usable.
 the same five steps as work with owners and dates. Steps 1–3 together constitute a
 publishable methods paper.
 
+**Where this stands in December 2026:** no step has been completed, and C has not been
+established. Steps 2 and 3 are being set up, and the time log for step 3 starts on
+15 January 2027.
+
 ### Step 1 — Content validity: are these the right 37 items?
 
 - **Who:** a panel of 6–8 — CRC, regulatory coordinator, data manager, nurse, PI, finance.
@@ -167,17 +410,30 @@ just two people, the tool, and the CSV export that already exists.
 
 This is the step that makes the FTE line real, and the only one that can.
 
-- **Who:** a stratified sample of staff across roles.
-- **How long:** 6–8 weeks, prospective.
-- **What you record:** actual hours spent per protocol per month, alongside that
-  protocol's predicted WU for the same month.
-- **The statistic:** regress measured hours on predicted WU. The slope is your C. The
-  residuals tell you which domains are mis-weighted — protocols that consistently take
+- **Who:** CRAs keep the [time log](#recording-your-time). CTM staff produce each
+  protocol's [Monthly WU](#producing-the-monthly-wu-number) for the same months. Other
+  roles can be added the same way.
+- **How long:** 6–8 weeks, prospective. Logging starts on 15 January 2027. The rest of
+  January is a run-in, and February and March are the two whole calendar months whose
+  hours are set beside a monthly figure. Logging ends on 31 March 2027.
+- **What you record:** actual time spent per protocol per day, and that protocol's WU for
+  the month from OnCore counts as of the last day of the month.
+- **How the two are joined:** total the logged hours for each protocol and month, by role,
+  and set them beside that protocol's Monthly WU for the month. One row per protocol per
+  month.
+- **The statistic:** regress measured hours on WU. The slope is hours per WU. Dividing the
+  protocol hours one full-time coordinator has in a month by that slope gives C. The
+  residuals tell you which domains are mis-weighted: protocols that consistently take
   longer than predicted are pointing at an under-weighted domain.
 - **Pass:** there is no threshold here; the output *is* the calibration. What you are
   looking for is a relationship tight enough that the slope means something.
 
 Record hours by role, not pooled — the non-substitutability correction above depends on it.
+
+Two things decide whether this step can be trusted. The log has to be kept without
+reference to the WU, which is why the month's WU is produced only after the month ends.
+And each protocol's WU is only as good as the Part A score under it, so a WU built on a
+score that two scorers have not reconciled should be marked as such in the joined table.
 
 ### Step 4 — Known-groups: does it agree with what staff already know?
 

@@ -24,4 +24,10 @@ For when you have the [tool](../index.html) open and need to produce a score. Fo
 - **Monthly WU** combines a fixed monthly cost (accrues even with zero participants) with an enrollment-driven cost, scaled by this month's condition. It moves month to month even if Part A never changes.
 - **FTE** (if you entered C) is for *this protocol only*. It is explicitly not a hiring number — see [the FTE caveats](user-guide.md#the-fte-figure) before anyone treats it as one.
 
+## Already scored, and you only need this month's WU?
+
+Import the protocol's JSON, retype the five participant counts from OnCore as of the last day of the month, set the phase condition for that month, and export. Don't touch Part A. Step by step, with the mistakes to watch for: [producing the monthly WU number](wu-fte-guide.md#producing-the-monthly-wu-number).
+
+CRAs keeping the time log for the validation study don't need the tool at all: see [recording your time](wu-fte-guide.md#recording-your-time).
+
 Full walkthrough, worked example, and FAQ: [user-guide.md](user-guide.md). Full rubric with every table and the reference list: [rubric.md](rubric.md).

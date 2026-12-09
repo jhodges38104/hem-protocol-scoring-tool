@@ -18,7 +18,7 @@ figure, and can print/export the result.
 
 - **[docs/quick-guide.md](docs/quick-guide.md)** — score a protocol in about ten minutes.
 - **[docs/user-guide.md](docs/user-guide.md)** — governance, the two-scorer reconciliation workflow, how to interpret a result (tier, WU, FTE) without overreaching, FAQ, glossary.
-- **[docs/wu-fte-guide.md](docs/wu-fte-guide.md)** — for the study team: what Monthly WU and the FTE-equivalent actually mean, the two sanity checks the tool now warns about, and the validation plan restated as work you can schedule (who, how many protocols, what to record, what counts as a pass).
+- **[docs/wu-fte-guide.md](docs/wu-fte-guide.md)** — the working guide for CRAs and CTM staff: how CRAs record the time each protocol takes, the monthly routine for producing a protocol's WU from OnCore counts, the common mistakes, what Monthly WU and the FTE-equivalent actually mean, the two sanity checks the tool now warns about, and the validation plan restated as work you can schedule (who, how many protocols, what to record, what counts as a pass).
 - **[docs/rubric.md](docs/rubric.md)** — the full rubric write-up: every domain/item table, the Part B formula, the validation plan, and a references list (verified citations for OPAL, IWAT, and the reliability-statistics literature the validation plan calls for). The original [`docs/TrialComplexityRubric.pdf`](docs/TrialComplexityRubric.pdf) is included alongside it.
 - **[docs/quick-reference-card.html](docs/quick-reference-card.html)** — printable 2-page scoring + Part B reference (open in a browser, Cmd/Ctrl+P). Generated from `app.js`'s `DOMAINS`/`TIERS`/etc. tables rather than hand-transcribed, and checked back against them by `tests/invariants.js`, which gates the deploy — so a card that stops matching what the live tool scores fails CI instead of going to the laminator.
 - **[docs/laminated-card.html](docs/laminated-card.html)** — the same content as a double-sided card (front = scoring criteria, back = tiers/Part B/caveats) sized for duplex printing and lamination.
@@ -95,8 +95,10 @@ tool made an explicit choice rather than guessing silently:
 - `app.js` — rubric data (domains/items/weights), scoring logic, rendering,
   export/import, autosave.
 - `styles.css` — layout, light/dark theme, and the print stylesheet.
-- `docs/rubric.md`, `docs/quick-guide.md`, `docs/user-guide.md` — the written
-  guides linked above.
+- `docs/rubric.md`, `docs/quick-guide.md`, `docs/user-guide.md`,
+  `docs/wu-fte-guide.md` — the written guides linked above.
+- `docs/time-log-template.csv` — the blank time log CRAs fill in for the
+  validation time study.
 - `tests/invariants.js` — the arithmetic guardrail (see below).
 
 No framework, bundler, or external network calls — deliberately, so this runs
