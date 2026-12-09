@@ -96,7 +96,7 @@ A day might look like this:
 **How long.** Logging starts on 15 January 2027. WU is a whole-month figure, so the hours
 are compared with it one calendar month at a time: the days to the end of January are for
 getting used to the log, and February and March are the two months that count. Log the
-January days just as carefully. Your lead confirms the end date.
+January days just as carefully. Logging ends on 31 March 2027.
 
 **When the month ends,** hand in the log as it stands. Do not tidy it.
 
@@ -415,7 +415,7 @@ This is the step that makes the FTE line real, and the only one that can.
   roles can be added the same way.
 - **How long:** 6–8 weeks, prospective. Logging starts on 15 January 2027. The rest of
   January is a run-in, and February and March are the two whole calendar months whose
-  hours are set beside a monthly figure.
+  hours are set beside a monthly figure. Logging ends on 31 March 2027.
 - **What you record:** actual time spent per protocol per day, and that protocol's WU for
   the month from OnCore counts as of the last day of the month.
 - **How the two are joined:** total the logged hours for each protocol and month, by role,
