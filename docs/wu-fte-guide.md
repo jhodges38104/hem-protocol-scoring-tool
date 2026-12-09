@@ -68,9 +68,9 @@ A day might look like this:
 
 | date | staff_id | role | protocol_id | minutes | comment |
 |---|---|---|---|---|---|
-| 2027-01-12 | CRA-03 | CRA | PROTOCOL-A | 195 | monitoring visit prep |
-| 2027-01-12 | CRA-03 | CRA | PROTOCOL-B | 60 | |
-| 2027-01-12 | CRA-03 | CRA | NOT-PROTOCOL | 225 | staff meeting, training |
+| 2027-01-19 | CRA-03 | CRA | PROTOCOL-A | 195 | monitoring visit prep |
+| 2027-01-19 | CRA-03 | CRA | PROTOCOL-B | 60 | |
+| 2027-01-19 | CRA-03 | CRA | NOT-PROTOCOL | 225 | staff meeting, training |
 
 **The rules that keep the log usable.**
 
@@ -93,9 +93,10 @@ A day might look like this:
 8. **Log every day of the logging period**, quiet days included. A protocol that took no
    time on a day simply has no line that day.
 
-**How long.** The rubric calls for six to eight weeks. WU is a monthly figure, so the log
-runs in whole calendar months and two months covers it. Your lead sets the start and end
-dates.
+**How long.** Logging starts on 15 January 2027. WU is a whole-month figure, so the hours
+are compared with it one calendar month at a time: the days to the end of January are for
+getting used to the log, and February and March are the two months that count. Log the
+January days just as carefully. Your lead confirms the end date.
 
 **When the month ends,** hand in the log as it stands. Do not tidy it.
 
@@ -109,12 +110,15 @@ dates.
    produced without it, because the tier sets every rate. If the protocol has only been
    scored by one person so far, the WU can still be produced, but say so in Notes and
    wherever the number is reported.
-2. **Participant counts from OnCore, by status, as of the last day of the month.** The
-   tool has no connection to OnCore, so the counts are typed in. Pull them on the last day
+2. **Participant counts from OnCore, by status, as of the last day of the month.** OnCore
+   is the source for participant counts, visits and study activities. The tool has no
+   connection to it, so the counts are typed in. The first month is December 2026, with
+   counts as of 31 December. Pull them on the last day
    or as soon after it as you can. If you pull later, use the status dates in OnCore to
    count who was in each status on the last day, not who is in it today.
 3. **What happened on the protocol that month**: startup, a substantive amendment, an
    audit, inspection or monitoring visit, or closeout. This picks the phase condition.
+   The study activities recorded in OnCore are the place to check.
 
 Before you go further, check two things. Has there been an amendment touching Domains 3,
 4, 5, 6 or 8 since the Part A score date? Is the score more than a year old? If either is
@@ -188,7 +192,8 @@ OnCore has one follow-up status where Part B has two rows, and the Long-term fol
 rate is a fraction of the Active follow-up rate
 ([table](rubric.md#per-participant-wu-per-month-by-status-and-tier)). On a study with
 hundreds of people in follow-up, that split decides most of the WU, so it is worth making
-from the protocol's schedule of assessments and not by guess.
+from the visits OnCore shows for each participant, read against the protocol's schedule of
+assessments, and not by guess.
 
 ### Picking the phase condition
 
@@ -369,7 +374,8 @@ the same five steps as work with owners and dates. Steps 1–3 together constitu
 publishable methods paper.
 
 **Where this stands in December 2026:** no step has been completed, and C has not been
-established. Steps 2 and 3 are being set up.
+established. Steps 2 and 3 are being set up, and the time log for step 3 starts on
+15 January 2027.
 
 ### Step 1 — Content validity: are these the right 37 items?
 
@@ -407,8 +413,9 @@ This is the step that makes the FTE line real, and the only one that can.
 - **Who:** CRAs keep the [time log](#recording-your-time). CTM staff produce each
   protocol's [Monthly WU](#producing-the-monthly-wu-number) for the same months. Other
   roles can be added the same way.
-- **How long:** 6–8 weeks, prospective. In practice, two whole calendar months, so the
-  hours line up with a monthly figure.
+- **How long:** 6–8 weeks, prospective. Logging starts on 15 January 2027. The rest of
+  January is a run-in, and February and March are the two whole calendar months whose
+  hours are set beside a monthly figure.
 - **What you record:** actual time spent per protocol per day, and that protocol's WU for
   the month from OnCore counts as of the last day of the month.
 - **How the two are joined:** total the logged hours for each protocol and month, by role,
