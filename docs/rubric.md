@@ -2,11 +2,13 @@
 
 This page is the canonical, citable write-up of the scoring rules the [tool](../index.html) implements. Numbers here are the single source of truth for this project — the [quick guide](quick-guide.md) and [user guide](user-guide.md) link to specific sections instead of restating tables, so there's one place to update if the rubric changes.
 
-> **Status: unvalidated draft (v0.2).** This is a reasoned starting point, not an empirically derived instrument. Section 6 (Validation plan) below specifies the calibration work required before scores drive any staffing or budget decision. Nothing on this page should be read as having cleared that bar yet.
+> **Status: unvalidated draft (v0.3).** This is a reasoned starting point, not an empirically derived instrument. Section 6 (Validation plan) below specifies the calibration work required before scores drive any staffing or budget decision. Nothing on this page should be read as having cleared that bar yet.
 
 Source: internal HEM CTM draft, [*Non-Malignant Hematology Protocol Complexity & Workload Rubric (Draft v0.1)*](TrialComplexityRubric.pdf) — the original PDF is included alongside this file. This write-up reorganizes and lightly expands that draft for readability and adds the [References](#references) section. It changes nothing the source PDF defines — every v0.1 weight, range, and formula is reproduced as written — but it is no longer limited to the PDF: v0.2 adds Domain 8 and the Part B data volume factor, neither of which appears in that document. See the change note below.
 
 > **v0.2 change note.** A review-meeting question — "how does this capture something very data-entry heavy, on the scale of ATHN or MOTIVATE?" — surfaced a real gap: v0.1's Domain 5 cap (16 pts) meant a protocol that was *all* data-entry burden and nothing else (no visits, no IP, minimal safety reporting) topped out around Tier 2, regardless of how much registry/abstraction work it actually generated. v0.2 adds [Domain 8](#domain-8--data-volume-abstraction--registry-burden-016) (16 pts, bringing the Part A total to 116) and a [Part B data volume factor](#3-part-b--monthly-workload-index) driven by two of its items. This is additive only: v0.1's seven domains, their weights, and the tier cutoffs are unchanged, so a protocol scoring zero on every Domain 8 item scores and tiers identically to how it scored under v0.1. Anchors were sanity-checked (not statistically validated — that's still Section 6) by scoring SCCRIP, ATHN, SCDIC-II, and REALAnswr against this portfolio's existing OPAL-based complexity ledger and confirming the ordering held.
+
+> **v0.3 change note.** Five items shipped in v0.1 and v0.2 with no anchor text at all: Central/core lab or imaging read, PRO/ePRO administration, Expected AE/SAE volume, Monitoring visit frequency, and Community advisory board or partner site coordination. Two scorers handed a bare label and a range have nothing to agree on, so v0.3 gives each of the five an anchor at every score, plus a boundary note saying which neighbouring item scores the adjacent work — see [Anchors added in v0.3](#anchors-added-in-v03). This is text only: no item, range, weight, cap, tier cutoff or Part B formula changed, so the same item scores give the same total, tier and Monthly WU under v0.3 as under v0.2. The version label moves anyway, because the anchors change what a scorer is asked on those five items, and the [inter-rater reliability step](#6-validation-plan) must pool rows from one version only. **These anchors are not in the source PDF.** They were written from general clinical research operations practice in the style of the existing anchors, their numeric thresholds are placeholders for the team to set, and they are as unvalidated as the rest of the instrument.
 
 ## Contents
 
@@ -26,7 +28,7 @@ Two linked instruments. **Part A** scores a protocol's intrinsic complexity once
 
 ## 2. Part A — Protocol Complexity Score (116 points)
 
-Score each item once. Anchors are given for the low and high end of each item's range; interpolate for values in between — see the [user guide's scoring-method section](user-guide.md#how-to-score-part-a) for how to do that consistently. Domain contributions sum to a 116-point total across eight domains (v0.2 — v0.1's seven domains summed to 100; see [Domain 8](#domain-8--data-volume-abstraction--registry-burden-016)).
+Score each item once. Anchors are given for the low and high end of each item's range; interpolate for values in between — see the [user guide's scoring-method section](user-guide.md#how-to-score-part-a) for how to do that consistently. Five items instead carry an anchor at every score, so there is nothing to interpolate (added in v0.3 — see [Anchors added in v0.3](#anchors-added-in-v03)). Domain contributions sum to a 116-point total across eight domains (v0.2 — v0.1's seven domains summed to 100; see [Domain 8](#domain-8--data-volume-abstraction--registry-burden-016)).
 
 ### Domain 1 — Regulatory & Sponsorship Framework (0–18)
 
@@ -73,8 +75,8 @@ Score each item once. Anchors are given for the low and high end of each item's 
 | eCRF volume | 0–4 | fields per participant-visit |
 | Number of distinct data systems | 0–4 | sponsor EDC + REDCap + registry + imaging portal each count |
 | Biospecimen processing/shipping | 0–3 | 0 = none; 3 = time-critical processing with international shipment |
-| Central/core lab or imaging read | 0–2 | — |
-| PRO/ePRO administration | 0–2 | — |
+| Central/core lab or imaging read | 0–2 | 0 = local only; 1 = one central vendor, standard kits; 2 = two or more vendors, or site qualification or recurring queries ([full anchors](#anchors-added-in-v03)) |
+| PRO/ePRO administration | 0–2 | 0 = none; 1 = one or two instruments at visits; 2 = three or more, or at-home collection with setup and reminders ([full anchors](#anchors-added-in-v03)) |
 | Linked or derived data (geospatial, EHR extract, genomic) | 0–3 | includes SDOH/neighborhood-level linkage |
 
 Items sum to 18. **The domain's contribution to the total is capped at 16.** In v0.1 this cap was why the seven domain maxima (18+12+18+12+**16**+12+12) summed to exactly 100 instead of 102. That's still true in v0.2, just against a 116-point total (18+12+18+12+**16**+12+12+**16** — see Domain 8 below) — the cap itself hasn't moved, and the tool still always shows both the raw itemized sum and the capped value when they differ.
@@ -83,9 +85,9 @@ Items sum to 18. **The domain's contribution to the total is capped at 16.** In 
 
 | Item | Range | Notes |
 |---|---|---|
-| Expected AE/SAE volume | 0–4 | — |
+| Expected AE/SAE volume | 0–4 | 0 = none collected; 1 = procedure-related only; 2 = solicited each visit, few SAEs; 3 = graded, frequent, SAEs in a quarter or more per year; 4 = several per participant per month, SAEs in most ([full anchors](#anchors-added-in-v03)) |
 | Expedited reporting obligations | 0–3 | multi-recipient (FDA, sponsor, sIRB, DSMB) = max |
-| Monitoring visit frequency | 0–3 | — |
+| Monitoring visit frequency | 0–3 | 0 = none; 1 = yearly or less, or remote only; 2 = two or three a year; 3 = four or more a year, or 100% source verification ([full anchors](#anchors-added-in-v03)) |
 | Long-term follow-up horizon | 0–2 | 0 = ≤2 yr; 2 = ≥5 yr (gene therapy LTFU obligations — see [FDA guidance](#references)) |
 
 ### Domain 7 — Qualitative, Mixed-Method & Community Engagement (0–12)
@@ -94,7 +96,7 @@ Items sum to 18. **The domain's contribution to the total is capped at 16.** In 
 |---|---|---|
 | Interview/focus group data collection | 0–4 | count × duration; includes scheduling burden |
 | Transcription, coding & analysis load | 0–4 | multi-coder with reliability requirements = max |
-| Community advisory board or partner site coordination | 0–2 | — |
+| Community advisory board or partner site coordination | 0–2 | 0 = none; 1 = existing board or one partner, up to quarterly; 2 = study-run board or two or more partners, with agreements or payments ([full anchors](#anchors-added-in-v03)) |
 | Dissemination obligations beyond manuscript | 0–2 | community reports, policy briefs, stakeholder convenings |
 
 ### Domain 8 — Data Volume, Abstraction & Registry Burden (0–16)
@@ -112,6 +114,67 @@ Items sum to 18. **The domain's contribution to the total is capped at 16.** In 
 Items sum to 16; no cap is needed (unlike Domain 5, the itemized sum already equals the domain's contribution).
 
 **Why only two of these five items drive Part B's data volume factor.** Chart/EHR abstraction and diary/PRO frequency describe *per-encounter* burden — how much work touches each participant each time. The other three (DCC cadence, sub-study count, lifetime horizon) are protocol-level structural facts that already raise the Part A total and therefore the tier — and tier already sets both Static WU and every per-participant rate in Part B. Feeding all five items into the Part B multiplier as well would double-count the structural three. See [Part B](#3-part-b--monthly-workload-index) below.
+
+### Anchors added in v0.3
+
+The five items below had no anchor before v0.3. Each now has an anchor at every score — pick the row that fits; there is nothing to interpolate — and a boundary note naming the neighbouring item that scores the adjacent work. The boundary notes matter most for reliability: two scorers who count the same work under different items disagree on both. The tool and the printable cards show a one-line short form of each table.
+
+These are proposals, not transcriptions. None of this text is in the source PDF, and the numeric thresholds (visits per year, the share of participants with an SAE) are placeholders for the team to set and for the [inter-rater reliability step](#6-validation-plan) to test.
+
+#### Central/core lab or imaging read (Domain 5, 0–2)
+
+| Score | Anchor |
+|---|---|
+| 0 | All labs and imaging are resulted locally. |
+| 1 | One central or core lab, or one central imaging read, using standard kits, requisitions or uploads. |
+| 2 | Two or more central vendors, or any central read that requires site qualification, protocol-specific acquisition parameters, or recurring query resolution. |
+
+*Boundary:* processing and shipping the specimen is scored under *Biospecimen processing/shipping*. This item scores the vendor interface only.
+
+#### PRO/ePRO administration (Domain 5, 0–2)
+
+| Score | Anchor |
+|---|---|
+| 0 | No participant-reported instruments. |
+| 1 | One or two instruments completed at scheduled visits, on paper or a clinic tablet. |
+| 2 | Three or more instruments, or any between-visit or at-home collection that needs device or account setup, reminders and compliance follow-up, or proxy and age-band versions. |
+
+*Boundary:* reviewing the entries afterwards is scored in Domain 8 under *Diary/PRO review frequency*. This item scores getting the instrument completed.
+
+#### Expected AE/SAE volume (Domain 6, 0–4)
+
+| Score | Anchor |
+|---|---|
+| 0 | No protocol-defined adverse event collection. |
+| 1 | AEs limited to events related to study procedures. SAEs are not expected. |
+| 2 | AEs solicited at every visit for a low-toxicity or approved agent. SAEs occur in a minority of participants and come mostly from the underlying disease. |
+| 3 | Graded AE collection (for example CTCAE) with frequent expected events, and SAEs in roughly a quarter or more of participants per year, or disease-related hospitalizations that the protocol does not exempt from SAE reporting. |
+| 4 | Several graded AEs per participant per month and SAEs in most participants (for example myeloablative conditioning, transplant or gene therapy), or adverse events of special interest with dedicated forms. |
+
+*Boundary:* count the events staff must document. Who receives the reports and how fast is scored under *Expedited reporting obligations*.
+
+*Portfolio note:* in sickle cell and bleeding disorder protocols, whether expected disease events such as vaso-occlusive crises and bleeds are exempt from SAE reporting is likely the largest single driver of this item. Look for that clause first. The "quarter or more per year" threshold is a placeholder.
+
+#### Monitoring visit frequency (Domain 6, 0–3)
+
+| Score | Anchor |
+|---|---|
+| 0 | No external monitoring. |
+| 1 | About yearly or less often, remote or central review only, or for cause. |
+| 2 | Two or three times a year. |
+| 3 | Four or more times a year, triggered by each enrollment or dosing, or 100% source data verification. |
+
+*Boundary:* whether a monitor or DSMB exists at all is scored in Domain 1 under *Oversight bodies*. The month in which a visit happens is the Part B audit/monitoring multiplier (×1.4). The rubric therefore counts monitoring in three places; the [time study](#6-validation-plan) is the place to test whether that overlap is justified.
+
+#### Community advisory board or partner site coordination (Domain 7, 0–2)
+
+| Score | Anchor |
+|---|---|
+| 0 | None. |
+| 1 | An existing institutional board or a single partner, consulted up to four times a year, with no study-specific agreements or payments. |
+| 2 | A study-run board or two or more partners, with meetings more often than quarterly, or with compensation, subawards, data-sharing agreements or partner staff training. |
+
+*Boundary:* community reports and convenings are scored under *Dissemination obligations beyond manuscript*.
 
 ### Complexity tiers
 

@@ -957,6 +957,46 @@ check('no column of a normally-filled export needs neutralising',
   'neutralised: ' + cleanHeader.filter((_, i) => /^'/.test(cleanRow[i])).join(', '));
 
 // ─────────────────────────────────────────────────────────────────────────
+// 16. Anchors — no item ships blank, and the v0.3 five read the same in the
+//     tool, on both cards and in rubric.md
+//
+// v0.1 and v0.2 shipped five items with note: '' — a bare label and a range,
+// which gives two scorers nothing to agree on. v0.3 filled them in, as text
+// only. Three things can undo that quietly: an item added later with an empty
+// note, a maximum changed in passing by an edit that was "only wording", and a
+// card or rubric.md left on the old wording. rubric.md is the one that would
+// go unnoticed — nothing else in this file reads it.
+// ─────────────────────────────────────────────────────────────────────────
+section('Anchors (v0.3)');
+
+for (const it of allItems) {
+  check(`"${it.label}" has anchor text`, typeof it.note === 'string' && it.note.trim().length > 0);
+}
+
+// The five items v0.3 anchored, with the maxima they had under v0.2. "Text
+// only" means the same item scores still give the same total and tier.
+const V03_ANCHORED = { central_lab: 2, epro: 2, ae_sae_volume: 4, monitoring_freq: 3, community_board: 2 };
+const rubricMd = readText('docs/rubric.md');
+const anchorCards = ['docs/quick-reference-card.html', 'docs/laminated-card.html']
+  .map((path) => [path.replace('docs/', ''), readText(path)]);
+for (const id of Object.keys(V03_ANCHORED)) {
+  const it = allItems.find((x) => x.id === id);
+  check(`${id} is still an item`, !!it);
+  if (!it) continue;
+  eq(`${id} keeps its v0.2 maximum`, it.max, V03_ANCHORED[id]);
+  // Unlike the endpoint-anchored items, these state every score: "0 = …; 1 = …".
+  for (let k = 0; k <= it.max; k++) {
+    check(`${id} states an anchor for a score of ${k}`, new RegExp('(^|; )' + k + ' = \\S').test(it.note));
+  }
+  check(`rubric.md repeats the tool's anchor for ${id}`, rubricMd.includes(it.note));
+  for (const [name, card] of anchorCards) {
+    check(`${name} repeats the tool's anchor for ${id}`, card.includes(it.note));
+  }
+}
+check('rubric.md states the rubric version the tool reports',
+  rubricMd.includes('(' + APP.RUBRIC_VERSION.replace('Draft ', '') + ')'));
+
+// ─────────────────────────────────────────────────────────────────────────
 
 section('');
 if (failures.length) {

@@ -1,7 +1,7 @@
 # HEM Protocol Complexity & Workload Tool
 
 A static, single-page calculator for the **Non-Malignant Hematology Protocol
-Complexity & Workload Rubric (Draft v0.2)**. HEM CTM staff enter a protocol's
+Complexity & Workload Rubric (Draft v0.3)**. HEM CTM staff enter a protocol's
 Part A item scores and Part B monthly participant counts; the page computes
 domain subtotals, the complexity tier, and the Monthly Workload Units (WU)
 figure, and can print/export the result.
@@ -72,6 +72,15 @@ tool made an explicit choice rather than guessing silently:
   in the multiplier). v0.1's tier cutoffs are unchanged, so a protocol scoring
   zero on Domain 8 scores and tiers identically to before. Full rationale and
   a worked example: [docs/rubric.md](docs/rubric.md#3-part-b--monthly-workload-index).
+- **Anchors for the five blank items (v0.3, text only).** Central/core lab,
+  PRO/ePRO administration, expected AE/SAE volume, monitoring visit frequency
+  and community advisory board shipped with no anchor text. v0.3 gives each an
+  anchor at every score. These are proposals written for this tool, not text
+  from the source PDF, and their numeric thresholds are placeholders. No
+  weight, range, cutoff or formula changed, so the same item scores compute
+  identically; the version label moves so reliability rows scored with and
+  without the anchors are never pooled. Full wording and boundary notes:
+  [docs/rubric.md](docs/rubric.md#anchors-added-in-v03).
 - **Phase multiplier scope.** The formula is presented as
   `Static WU + Σ(participant WU) × Phase multiplier`, which under normal
   operator precedence would apply the multiplier only to the participant
@@ -119,6 +128,8 @@ written claims depend on: Part A totals 116, the first seven domains still
 total exactly 100, the tier cutoffs haven't moved, a protocol scoring zero on
 every Domain 8 item scores and costs exactly what it did under v0.1, the data
 volume factor stays in [1.0, 1.3] and touches only participant WU, the
-reliability CSV's header and row stay aligned, and neither loader silently
-accepts a pre-v0.2 state. The Pages workflow gates deployment on it, so a
+reliability CSV's header and row stay aligned, neither loader silently
+accepts a pre-v0.2 state, and no item is left without anchor text (with the
+five v0.3 anchors worded identically in the tool, both printable cards and
+`docs/rubric.md`). The Pages workflow gates deployment on it, so a
 change that breaks one of those doesn't reach the live tool.
