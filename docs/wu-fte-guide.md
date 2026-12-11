@@ -181,7 +181,8 @@ not cover in Notes, so every protocol is at least sorted the same way.
 |---|---|
 | Consented or Eligible, not yet On Study | In screening / consent |
 | On Study, treatment not yet started | In screening / consent |
-| On Treatment | Active intervention / on-treatment |
+| On Treatment, on a therapeutic study | Active intervention / on-treatment |
+| On Treatment, on a study OnCore types as Non-Therapeutic | Count as On Study with no treatment to start: the next row |
 | On Study with no treatment to start (registries, natural-history and other studies without an intervention) | Active follow-up if the protocol has study contact more than once a year, Long-term follow-up if once a year or less |
 | Off Treatment or On Follow-Up | Active follow-up while the participant is still on the protocol's visit schedule, Long-term follow-up once contact is annual or less |
 | Off Study or Expired, with data queries or cleaning still open | Closed to accrual, data cleaning/closeout |
@@ -194,6 +195,15 @@ rate is a fraction of the Active follow-up rate
 hundreds of people in follow-up, that split decides most of the WU, so it is worth making
 from the visits OnCore shows for each participant, read against the protocol's schedule of
 assessments, and not by guess.
+
+The On Treatment status is also used on registries and natural-history studies, where
+there is no study intervention. Sorted by status alone, those participants would take the
+Active intervention rate, the highest in the table, on studies that have nothing to
+administer. So the row is chosen by the protocol's Study Type in OnCore as well as the
+participant's status: On Treatment counts as Active intervention only on a therapeutic
+study. On a study typed Non-Therapeutic it is sorted as On Study. If a protocol has no
+Study Type in OnCore, leave On Treatment as Active intervention and say so in Notes.
+(Rule added 10 December 2026.)
 
 ### Picking the phase condition
 
